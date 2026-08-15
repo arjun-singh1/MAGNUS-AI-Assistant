@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGNUS — Intelligent Voice Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+    <div class="hud-background">
+        <div class="grid-overlay"></div>
+        <div class="glow-orb glow-top-right"></div>
+        <div class="glow-orb glow-bottom-left"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="app-layout">
+        <!-- Header Bar -->
+        <header class="hud-header">
+            <div class="logo-group">
+                <div class="logo-mark">
+                    <span class="pulse-ring"></span>
+                    <span class="core-dot"></span>
+                </div>
+                <div class="logo-text">
+                    <h1>MAGNUS</h1>
+                    <span class="system-tag">HERMES OS // V1.0</span>
+                </div>
+            </div>
+
+            <div class="header-telemetry">
+                <div class="telemetry-item">
+                    <span class="label">PROVIDER</span>
+                    <span class="value" id="header-provider">GEMINI</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="label">MODEL</span>
+                    <span class="value" id="header-model">gemini-2.0-flash</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="label">STATUS</span>
+                    <span class="status-badge" id="system-status-badge">IDLE</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-settings" class="btn-icon" title="Assistant Settings">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Central Visualization Area -->
+        <main class="hud-center">
+            <!-- Cyber Orb / Sound Wave Sphere -->
+            <div class="visualizer-wrapper">
+                <div class="cyber-orb" id="cyber-orb">
+                    <div class="orb-ring ring-1"></div>
+                    <div class="orb-ring ring-2"></div>
+                    <div class="orb-ring ring-3"></div>
+                    <canvas id="wave-canvas" width="260" height="260"></canvas>
+                    <div class="orb-core">
+                        <div class="core-glow"></div>
+                        <span class="state-icon" id="orb-state-icon">◉</span>
+                    </div>
+                </div>
+                <div class="active-status-text" id="status-caption">Say "Magnus" to begin</div>
+            </div>
+
+            <!-- Interaction Transcript & Timeline -->
+            <section class="transcript-section">
+                <div class="transcript-header">
+                    <span>LIVE CONVERSATION & TASK FEED</span>
+                    <button id="btn-clear-chat" class="btn-text-dim">Clear Feed</button>
+                </div>
+                <div class="transcript-feed" id="transcript-feed">
+                    <div class="message-card system">
+                        <div class="msg-author">MAGNUS SYSTEM</div>
+                        <div class="msg-content">Core initialized. Operating via Hermes Agent orchestration layer. Dual provider failover ready. Speak your command or type below.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Confirmation Bar (Dynamic) -->
+        <div class="confirmation-banner" id="confirmation-banner" style="display: none;">
+            <div class="conf-icon">⚠️</div>
+            <div class="conf-text" id="conf-message">Action requires your confirmation.</div>
+            <div class="conf-actions">
+                <button id="btn-conf-approve" class="btn-primary">Approve [Yes]</button>
+                <button id="btn-conf-reject" class="btn-danger">Reject [No]</button>
+            </div>
+        </div>
+
+        <!-- Input & Control Bar -->
+        <footer class="hud-footer">
+            <div class="controls-bar">
+                <button id="btn-mic" class="btn-control btn-mic" title="Push-to-Talk (Space)">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3m5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14Z"/></svg>
+                    <span id="mic-text">LISTEN</span>
+                </button>
+
+                <div class="input-box">
+                    <input type="text" id="text-input" placeholder="Type a command or say 'Magnus, open Chrome'..." autocomplete="off">
+                    <button id="btn-send" class="btn-send" title="Send Command">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
+                </div>
+
+                <button id="btn-stop" class="btn-control btn-stop" title="Emergency Stop (Stop speech & active actions)">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 6h12v12H6z"/></svg>
+                    <span>STOP</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settings-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>MAGNUS CONTROL PANEL</h2>
+                <button class="btn-close" id="btn-close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="providers">AI Providers</button>
+                    <button class="tab-btn" data-tab="voice">Voice & Audio</button>
+                    <button class="tab-btn" data-tab="memory">Memory Store</button>
+                    <button class="tab-btn" data-tab="workflows">Workflows</button>
+                </div>
+
+                <!-- Tab: Providers -->
+                <div class="tab-pane active" id="tab-providers">
+                    <div class="form-group">
+                        <label>Primary AI Provider</label>
+                        <select id="setting-primary-provider">
+                            <option value="gemini">Google Gemini</option>
+                            <option value="openrouter">OpenRouter</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fallback AI Provider</label>
+                        <select id="setting-fallback-provider">
+                            <option value="openrouter">OpenRouter</option>
+                            <option value="gemini">Google Gemini</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Google Gemini API Key</label>
+                        <input type="password" id="setting-gemini-key" placeholder="AIzaSy...">
+                    </div>
+                    <div class="form-group">
+                        <label>Gemini Model</label>
+                        <input type="text" id="setting-gemini-model" value="gemini-2.0-flash">
+                    </div>
+                    <div class="form-group">
+                        <label>OpenRouter API Key</label>
+                        <input type="password" id="setting-openrouter-key" placeholder="sk-or-v1-...">
+                    </div>
+                    <div class="form-group">
+                        <label>OpenRouter Model</label>
+                        <input type="text" id="setting-openrouter-model" value="anthropic/claude-3.5-sonnet">
+                    </div>
+                </div>
+
+                <!-- Tab: Voice -->
+                <div class="tab-pane" id="tab-voice">
+                    <div class="form-group">
+                        <label>Wake Word</label>
+                        <input type="text" id="setting-wakeword" value="magnus">
+                    </div>
+                    <div class="form-group">
+                        <label>Text-to-Speech Engine</label>
+                        <select id="setting-tts-engine">
+                            <option value="sapi5">Windows Native (SAPI5)</option>
+                            <option value="web">Web Speech Synthesis (Browser)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Speech Rate (WPM)</label>
+                        <input type="range" id="setting-tts-rate" min="120" max="250" value="180">
+                        <span id="rate-value">180 wpm</span>
+                    </div>
+                </div>
+
+                <!-- Tab: Memory -->
+                <div class="tab-pane" id="tab-memory">
+                    <div class="memory-actions">
+                        <button id="btn-clear-memories" class="btn-danger-sm">Clear All Memories</button>
+                    </div>
+                    <div class="memory-list" id="memory-items-container">
+                        <div class="dim-text">Loading stored memories...</div>
+                    </div>
+                </div>
+
+                <!-- Tab: Workflows -->
+                <div class="tab-pane" id="tab-workflows">
+                    <div class="workflow-list" id="workflow-items-container">
+                        <div class="dim-text">Loading custom workflows...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-save-settings" class="btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
