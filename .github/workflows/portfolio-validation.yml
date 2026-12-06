@@ -18,6 +18,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_models.py
           python benchmark_router.py
+          python -c "import json; r=json.load(open('reports/router_benchmark.json')); assert r['requests']==50; assert r['response_rate']==1; assert r['tool_selection_accuracy']==1; assert r['simulation_rate']==1; assert r['live_response_rate']==0; assert r['median_ms']>=0; assert r['p95_ms']>=r['median_ms']"
       - uses: actions/upload-artifact@v4
         with:
           name: validation-report
