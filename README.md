@@ -239,6 +239,20 @@ python -m unittest discover -s tests -p "test_*.py"
 
 ---
 
+## Model Routing and Reliability Benchmark
+
+Run the offline router benchmark without API keys or desktop actions:
+
+```bash
+python benchmark_router.py --repeats 10
+```
+
+The benchmark evaluates five predefined intents repeated ten times. It reports response rate, exact tool-selection accuracy, median and p95 router latency, fallback rate and simulation versus live-provider response rates. Detailed results are written to `reports/router_benchmark.json`.
+
+The Windows CI workflow runs model unit tests and publishes the benchmark report as an Actions artifact. Simulation is a deterministic smoke test, not evidence of general LLM accuracy, live provider latency, fallback resilience or desktop task completion. No desktop tools are executed during benchmarking. Live benchmarking is optional and may incur API charges.
+
+[Validation runs](https://github.com/arjun-singh1/MAGNUS-AI-Assistant/actions)
+
 ## Security & Permissions
 
 MAGNUS includes the following permission and input-handling mechanisms. These do not guarantee security:
