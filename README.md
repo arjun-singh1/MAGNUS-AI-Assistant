@@ -1,28 +1,25 @@
 # MAGNUS — Intelligent Voice Computer Assistant
 
-<p align="center">
-  <strong>A production-grade, modular, voice-first desktop AI assistant inspired by JARVIS.</strong><br>
-  Built on the <strong>Hermes Agent</strong> orchestration layer with <strong>Google Gemini</strong> and <strong>OpenRouter</strong> dual-provider routing, full computer control, multimodal screen vision, human-in-the-loop permission guards, persistent memory, and a futuristic cyber HUD interface.
-</p>
+MAGNUS is a Python-based Windows desktop assistant combining voice interaction, language model routing, conversation memory and task automation. It uses a Hermes agent orchestration layer with Gemini and OpenRouter providers. The project explores multi-step tool execution and permission checks for desktop operations.
 
 ---
 
-## 🌟 Highlights & Core Capabilities
+## Features
 
-- 🎙️ **Voice-First Interaction**: Configurable wake word (`"Magnus"`), push-to-talk (`Space` or UI button), and instant interruption (`"Stop"`, `"Cancel"`, `"Never mind"`).
-- 🧠 **Hermes Agent Runtime**: Multi-step task planning, dynamic tool selection, context memory, and structured reasoning loops.
-- ⚡ **Dual AI Provider Architecture**: Seamless switching and automated failover between **Google Gemini API** (`gemini-2.0-flash`, `gemini-1.5-pro`) and **OpenRouter API** (`claude-3.5-sonnet`, `gemini-2.0`, etc.) with telemetry logging.
-- 🖥️ **Pixel-Precise Computer Control**: Native Windows API control for mouse movement, clicks, scrolling, keyboard typing, and global hotkeys (`Ctrl+C`, `Alt+Tab`, `Win+R`, etc.).
-- 👁️ **Screen Understanding**: Real-time screenshot capture and multimodal vision analysis answering natural queries like *"Magnus, what's currently on my screen?"*.
-- 📂 **Filesystem & Application Management**: Smart resolution and launching of desktop apps (`Chrome`, `VS Code`, `Spotify`, `Notepad`, `Terminal`), file search by date/name, reading, writing, and organizing.
-- 🛡️ **Human-in-the-Loop Security**: Three-tiered permissions (`SAFE`, `CONFIRM`, `RESTRICTED`), dangerous terminal command interceptor, file deletion guardrails, and prompt-injection defense.
-- 💾 **Persistent Memory**: Transparent, editable, and deletable storage for user preferences, coding projects, and macros.
-- 🚀 **Custom Workflows**: Define and execute multi-step macros like *"Prepare my workspace"*.
-- 🌌 **Futuristic Dark Cyber UI**: High-tech HUD interface with dynamic sound wave visualizer, live transcript feed, task progression tracker, and settings panel.
+- **Voice-First Interaction**: Configurable wake word (`"Magnus"`), push-to-talk (`Space` or UI button), and instant interruption (`"Stop"`, `"Cancel"`, `"Never mind"`).
+- **Hermes Agent Runtime**: Multi-step task planning, dynamic tool selection, context memory, and structured reasoning loops.
+- **Dual AI Provider Architecture**: Switching and automated failover between **Google Gemini API** (`gemini-2.0-flash`, `gemini-1.5-pro`) and **OpenRouter API** (`claude-3.5-sonnet`, `gemini-2.0`, etc.) with telemetry logging.
+- **Computer Control**: Native Windows API control for mouse movement, clicks, scrolling, keyboard typing, and global hotkeys (`Ctrl+C`, `Alt+Tab`, `Win+R`, etc.).
+- **Screen Understanding**: Real-time screenshot capture and multimodal vision analysis answering natural queries like *"Magnus, what's currently on my screen?"*.
+- **Filesystem & Application Management**: Discovery and launching of desktop apps (`Chrome`, `VS Code`, `Spotify`, `Notepad`, `Terminal`), file search by date/name, reading, writing, and organizing.
+- **Human-in-the-Loop Security**: Three-tiered permissions (`SAFE`, `CONFIRM`, `RESTRICTED`), dangerous terminal command interceptor, file deletion guardrails, and prompt-injection defense.
+- **Persistent Memory**: Transparent, editable, and deletable storage for user preferences, coding projects, and macros.
+- **Custom Workflows**: Define and execute multi-step macros like *"Prepare my workspace"*.
+- **Desktop Interface**: Dark interface with dynamic sound wave visualizer, live transcript feed, task progression tracker, and settings panel.
 
 ---
 
-## 🏛️ Architecture Overview
+## Architecture Overview
 
 ```
                                   +-------------------+
@@ -85,7 +82,7 @@
 
 ---
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 MAGNUS/
@@ -160,7 +157,7 @@ MAGNUS/
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ### 1. Prerequisites
 - **Python 3.10+** (Tested on Python 3.10 - 3.14 on Windows)
@@ -168,8 +165,8 @@ MAGNUS/
 
 ### 2. Clone & Install Dependencies
 ```bash
-# Clone or navigate to the MAGNUS workspace
-cd MAGNUS
+git clone https://github.com/arjun-singh1/MAGNUS-AI-Assistant.git
+cd MAGNUS-AI-Assistant
 
 # Install dependencies
 pip install -r requirements.txt
@@ -203,7 +200,7 @@ VOICE_ENABLED=true
 
 ---
 
-## 🖥️ Running MAGNUS
+## Running MAGNUS
 
 ### Launch Full Desktop Interface (Web HUD)
 ```bash
@@ -223,7 +220,7 @@ python -m unittest discover -s tests -p "test_*.py"
 
 ---
 
-## 🗣️ Natural Language Command Examples
+## Natural Language Command Examples
 
 | Voice Command | Action Taken |
 | :--- | :--- |
@@ -242,20 +239,20 @@ python -m unittest discover -s tests -p "test_*.py"
 
 ---
 
-## 🛡️ Security & Permissions
+## Security & Permissions
 
-MAGNUS implements strict guardrails:
+MAGNUS includes the following permission and input-handling mechanisms. These do not guarantee security:
 1. **No Raw Arbitrary Code Execution**: The LLM interacts strictly through typed, structured tools with validated parameter schemas.
 2. **Permission Levels**:
    - `SAFE`: Non-destructive queries (app launching, web searches, screenshots).
    - `CONFIRM`: Destructive actions (file deletion, dangerous shell commands like `rmdir`, `format`, `del /s`, `reg delete`, `shutdown`) pause and ask the user for confirmation.
    - `RESTRICTED`: High-risk actions blocked unless explicitly allowed.
-3. **Indirect Prompt Injection Defense**: Untrusted text from scraped webpages or files is isolated inside `<UNTRUSTED_CONTENT>` containers to prevent external instructions from overriding user directives.
-4. **Key Masking**: API keys and tokens are automatically masked in all log outputs.
+3. **Indirect Prompt Injection Defense**: Untrusted text from scraped webpages or files is isolated inside `<UNTRUSTED_CONTENT>` containers to distinguish external content from user instructions; this does not eliminate prompt-injection risk.
+4. **Key Masking**: API keys and tokens are designed to be masked in logs.
 
 ---
 
-## 🧩 Adding a New Tool
+## Adding a New Tool
 
 Registering a new capability in MAGNUS is as simple as adding a decorated function:
 
@@ -282,5 +279,5 @@ def get_current_weather(city: str):
 
 ---
 
-## 📄 License
-MIT License. Built for advanced agentic desktop automation.
+## License
+MIT License (as documented by the project).
